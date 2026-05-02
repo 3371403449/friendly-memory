@@ -1,0 +1,5 @@
+[railway]
+entrypoint = "python main.py"
+
+[railway.environment]
+PORT = 8000
