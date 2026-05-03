@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM mcr.microsoft.com/playwright/python:3.12-bookworm
 
 WORKDIR /app
 

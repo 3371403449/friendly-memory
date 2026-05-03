@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 import logging
 
-from routers import text, image, video
+from routers import text, image, video, qrcode, pdfgen, screenshot
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -42,9 +42,12 @@ async def verify_api_key(x_api_key: str = Header(..., alias="X-API-Key")):
     return x_api_key
 
 
-app.include_router(text.router, prefix="/api/v1/text", tags=["文本处理"])
-app.include_router(image.router, prefix="/api/v1/image", tags=["图片处理"])
-app.include_router(video.router, prefix="/api/v1/video", tags=["视频处理"])
+app.include_router(screenshot.router, prefix="/api/v1/screenshot", tags=["Screenshot & Capture"])
+app.include_router(qrcode.router, prefix="/api/v1/qrcode", tags=["QR Code"])
+app.include_router(pdfgen.router, prefix="/api/v1/pdf", tags=["PDF Generation"])
+app.include_router(text.router, prefix="/api/v1/text", tags=["Text Processing"])
+app.include_router(image.router, prefix="/api/v1/image", tags=["Image Processing"])
+app.include_router(video.router, prefix="/api/v1/video", tags=["Video Processing"])
 
 
 @app.get("/")
